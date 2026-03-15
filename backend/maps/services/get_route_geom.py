@@ -1,14 +1,16 @@
 import requests
+OSRM_BASE_URL = "http://router.project-osrm.org"
 
 def get_route_geom(lat1, lon1, lat2, lon2):
-    start = f"{lon1},{lat1}"
-    end = f"{lon2},{lat2}"
-    url = f"http://router.project-osrm.org/route/v1/foot/{start};{end}?overview=full&geometries=geojson"
+    url = f"{OSRM_BASE_URL}/route/v1/foot/{lon1},{lat1};{lon2},{lat2}?overview=full&geometries=geojson"
+    try:
+        response = requests.get(url, timeout=10)
+        response.raise_for_status()  # raise nếu status 4xx/5xx
+        data = response.json()
+    except requests.RequestException:
+        return None  # caller đã handle None rồi
 
-    response = requests.get(url)
-    data = response.json()
-
-    if "routes" not in data or len(data["routes"]) == 0:
+    if not data.get("routes"):
         return None
 
     route = data["routes"][0]

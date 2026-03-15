@@ -3,6 +3,11 @@ import { parsePoint } from "./geomParser";
 
 // Zoom đến và highlight trạm trên map
 export function zoomToStation(map, data, stationName) {
+  const HIGHLIGHT_CIRCLE_RADIUS_M = 50;    // 50 mét
+  const POPUP_OPEN_DELAY_MS = 500;
+  const HIGHLIGHT_DURATION_MS = 3000;      // highlight 3 giây rồi tắt
+  const STATION_ZOOM_LEVEL = 17;
+
   if (!map || !data) return;
   
   const station = data.bus_stations.find(s => s.name === stationName);
@@ -12,14 +17,14 @@ export function zoomToStation(map, data, stationName) {
   if (!coords) return;
   
   // Zoom đến trạm với animation
-  map.setView(coords, 17, { animate: true, duration: 1 });
+  map.setView(coords, STATION_ZOOM_LEVEL, { animate: true, duration: 1 });
   
   // Highlight trạm bằng circle
   const circle = L.circle(coords, {
     color: '#FF4500',
     fillColor: '#FF6347',
     fillOpacity: 0.3,
-    radius: 50
+    radius: HIGHLIGHT_CIRCLE_RADIUS_M
   }).addTo(map);
   
   // Tìm và mở popup của trạm
@@ -27,13 +32,13 @@ export function zoomToStation(map, data, stationName) {
     if (layer instanceof L.Marker) {
       const popupContent = layer.getPopup()?.getContent();
       if (popupContent && popupContent.includes(station.code)) {
-        setTimeout(() => layer.openPopup(), 500);
+        setTimeout(() => layer.openPopup(), POPUP_OPEN_DELAY_MS);
       }
     }
   });
   
   // Xóa circle sau 3 giây
-  setTimeout(() => map.removeLayer(circle), 3000);
+  setTimeout(() => map.removeLayer(circle), HIGHLIGHT_DURATION_MS);
 }
 
 
