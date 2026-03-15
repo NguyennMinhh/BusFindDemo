@@ -1,0 +1,14 @@
+# Secrets — không được commit lên git
+.env
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+
+# Node
+node_modules/
+build/
+
+# DB
+db.sqlite3
