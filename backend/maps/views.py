@@ -28,10 +28,17 @@ class MapView(APIView):
     def post(self, request):
         """Tìm tuyến đường tối ưu"""
         # Lấy tham số
-        start_lat = float(request.data.get("start_lat"))
-        start_long = float(request.data.get("start_long"))
-        end_lat = float(request.data.get("end_lat"))
-        end_long = float(request.data.get("end_long"))
+        try:
+            start_lat = float(request.data.get("start_lat"))
+            start_long = float(request.data.get("start_long"))
+            end_lat = float(request.data.get("end_lat"))
+            end_long = float(request.data.get("end_long"))
+        except (TypeError, ValueError):
+            return Response(
+                {"error": "Tọa độ không hợp lệ. Cần 4 số: start_lat, start_long, end_lat, end_long"},
+                status=400
+            )
+
         
         # Sử dụng service để tìm tuyến
         route_finder = RouteFinder(start_lat, start_long, end_lat, end_long)

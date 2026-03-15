@@ -5,12 +5,10 @@ import { userIcon } from "../utils/icon";
 export function useUserLocation(map) {
   const [userLocation, setUserLocation] = useState(null);
   const [userMarker, setUserMarker] = useState(null); // Lưu marker để xóa sau
+  const [locationError, setLocationError] = useState(null);
 
   const addUserLocation = () => {
-    if (!map) {
-      console.warn("Map chưa sẵn sàng, vui lòng đợi...");
-      return;
-    }
+    if (!map) return;
 
     navigator.geolocation.getCurrentPosition(
       (position) => {
@@ -52,7 +50,7 @@ export function useUserLocation(map) {
             errorMessage = "Lỗi không xác định khi lấy vị trí.";
         }
         
-        alert(errorMessage);
+        setLocationError(errorMessage);
       },
       {
         enableHighAccuracy: true,
@@ -62,5 +60,5 @@ export function useUserLocation(map) {
     );
   };
 
-  return { userLocation, addUserLocation };
+  return { userLocation, addUserLocation, locationError };
 }

@@ -28,14 +28,8 @@ export const sendLocationDataToBackend = async (
   // APIurl = "/"
 ) => {
   if (!startLat || !startLng || !endLat || !endLng) {
-    alert("Thiếu dữ liệu vị trí user hoặc destination");
-    return;
+    throw new Error("Thiếu dữ liệu vị trí");
   }
-
-  // if (!APIurl) {
-  //   alert("Thiếu dữ liệu url để gửi");
-  //   return;
-  // }
 
   const data = {
     start_lat: startLat,
@@ -43,8 +37,6 @@ export const sendLocationDataToBackend = async (
     end_lat: endLat,
     end_long: endLng,
   }
-
-  console.log("Posted data: ", data)
 
   const res = await axios.post(`${API_BASE}/maps/`, data, {
     headers: { "Content-Type": "application/json" },

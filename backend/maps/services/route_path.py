@@ -1,5 +1,8 @@
 from django.db.models import Max
 from maps.models import RouteStation, BusRoute
+import logging
+
+logger = logging.getLogger(__name__)
 
 def get_route_path(start_order, end_order, route_code):
     if start_order < end_order:
@@ -61,8 +64,8 @@ def get_route_path(start_order, end_order, route_code):
             'geom': route.geom.wkt if route.geom else None
         })
 
-    print(f"Stations: {[s['code'] for s in stations]}")
-    print(f"Routes: {[(r['order'], r['name']) for r in routes]}")
+    logger.debug("Stations: %s", [s['code'] for s in stations])
+    logger.debug("Routes: %s", [(r['order'], r['name']) for r in routes])
 
     return {
         'route_code': route_code,
