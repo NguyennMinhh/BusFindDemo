@@ -26,7 +26,7 @@ SECRET_KEY = 'django-insecure-kwc@&wvycbq_)0k=a+=4b$no=p!#l2b+xmf=cpjhgi=o1vc5g)
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
 
-ALLOWED_HOSTS = []
+ALLOWED_HOSTS = ['*']
 
 
 # Application definition
@@ -80,13 +80,15 @@ WSGI_APPLICATION = 'backend.wsgi.application'
 # Database
 # https://docs.djangoproject.com/en/5.1/ref/settings/#databases
 
+import os
+
 DATABASES = {
     'default': {
         'ENGINE': 'django.contrib.gis.db.backends.postgis',
-        'NAME': 'bus_database',
-        'USER': 'postgres',
-        'PASSWORD': 'minh8762382004',
-        'HOST': 'localhost',
+        'NAME': os.environ.get('DB_NAME', 'bus_database'),
+        'USER': os.environ.get('DB_USER', 'postgres'),
+        'PASSWORD': os.environ.get('DB_PASSWORD', 'minh8762382004'),
+        'HOST': os.environ.get('DB_HOST', 'localhost'),
         'PORT': '5432',
     }
 }
@@ -142,12 +144,12 @@ CORS_ALLOW_ALL_ORIGINS = True
 # GDAL_LIBRARY_PATH = r"C:\Program Files\QGIS 3.44.2\bin\gdal311.dll"
 # GEOS_LIBRARY_PATH = r"C:\Program Files\QGIS 3.44.2\bin\geos_c.dll"
 
-import os
-
-os.environ['PROJ_LIB'] = r"C:\Program Files\QGIS 3.44.2\share\proj"
-os.environ['GDAL_DATA'] = r"C:\Program Files\QGIS 3.44.2\share\gdal"
-# Thêm GDAL vào
-GDAL_LIBRARY_PATH = r"C:\Program Files\QGIS 3.44.2\bin\gdal311.dll"
-GEOS_LIBRARY_PATH = r"C:\Program Files\QGIS 3.44.2\bin\geos_c.dll"
+# GDAL/GEOS được cài qua apt trong Docker, Django tự tìm thấy
+# Nếu chạy local Windows, uncomment và sửa đường dẫn bên dưới:
+# import os
+# os.environ['PROJ_LIB'] = r"C:\Program Files\QGIS 3.44.2\share\proj"
+# os.environ['GDAL_DATA'] = r"C:\Program Files\QGIS 3.44.2\share\gdal"
+# GDAL_LIBRARY_PATH = r"C:\Program Files\QGIS 3.44.2\bin\gdal311.dll"
+# GEOS_LIBRARY_PATH = r"C:\Program Files\QGIS 3.44.2\bin\geos_c.dll"
 
 
